@@ -140,8 +140,14 @@ namespace BankingManagement.Domain.Entities
         {
             EnsureCustomerIsNotClosed();
 
-            FirstName = NormalizeName(firstName, nameof(firstName));
-            LastName = NormalizeName(lastName, nameof(lastName));
+            var normalizedFirstName =
+                NormalizeName(firstName, nameof(firstName));
+
+            var normalizedLastName =
+                NormalizeName(lastName, nameof(lastName));
+
+            FirstName = normalizedFirstName;
+            LastName = normalizedLastName;
 
             UpdateTimestamp();
         }

@@ -168,6 +168,24 @@ namespace BankingManagement.UnitTests.Entities
         }
 
         [Fact]
+        public void UpdateName_ShouldNotModifyAnyName_WhenLastNameIsInvalid()
+        {
+            // Arrange
+            var customer = CreateCustomer();
+
+            var originalFirstName = customer.FirstName;
+            var originalLastName = customer.LastName;
+
+            // Act
+            Assert.Throws<ArgumentException>(() =>
+                customer.UpdateName("UpdatedName", ""));
+
+            // Assert
+            Assert.Equal(originalFirstName, customer.FirstName);
+            Assert.Equal(originalLastName, customer.LastName);
+        }
+
+        [Fact]
         public void UpdateEmail_ShouldUpdateCustomerEmail()
         {
             var customer = CreateCustomer();
