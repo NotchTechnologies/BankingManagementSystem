@@ -3,6 +3,7 @@ using BankingManagement.Application.Customers.CreateCustomer;
 using BankingManagement.Application.Customers.GetCustomerById;
 using BankingManagement.Application.Customers.GetCustomerByNumber;
 using BankingManagement.Application.Customers.UpdateCustomer;
+using System.ComponentModel.DataAnnotations;
 
 namespace BankingManagement.API.Endpoints;
 public static class CustomerEndpoints
@@ -136,12 +137,39 @@ public static class CustomerEndpoints
     }
 }
 public sealed record CreateCustomerRequest(
+    [Required(ErrorMessage = "First name is required.")]
+    [StringLength(100, ErrorMessage = "First name cannot exceed 100 characters.")]
     string FirstName,
+
+    [Required(ErrorMessage = "Last name is required.")]
+    [StringLength(100, ErrorMessage = "Last name cannot exceed 100 characters.")]
     string LastName,
+
+    [Required(ErrorMessage = "Email is required.")]
+    [EmailAddress(ErrorMessage = "Please provide a valid email address.")]
+    [StringLength(254, ErrorMessage = "Email cannot exceed 254 characters.")]
     string Email,
-    string PhoneNumber);
+
+    [Required(ErrorMessage = "Phone number is required.")]
+    [StringLength(30, ErrorMessage = "Phone number cannot exceed 30 characters.")]
+    string PhoneNumber
+);
+
 public sealed record UpdateCustomerRequest(
+    [Required(ErrorMessage = "First name is required.")]
+    [StringLength(100, ErrorMessage = "First name cannot exceed 100 characters.")]
     string FirstName,
+
+    [Required(ErrorMessage = "Last name is required.")]
+    [StringLength(100, ErrorMessage = "Last name cannot exceed 100 characters.")]
     string LastName,
+
+    [Required(ErrorMessage = "Email is required.")]
+    [EmailAddress(ErrorMessage = "Please provide a valid email address.")]
+    [StringLength(254, ErrorMessage = "Email cannot exceed 254 characters.")]
     string Email,
-    string PhoneNumber);
+
+    [Required(ErrorMessage = "Phone number is required.")]
+    [StringLength(30, ErrorMessage = "Phone number cannot exceed 30 characters.")]
+    string PhoneNumber
+);
