@@ -5,8 +5,13 @@ using BankingManagement.Infrastructure;
 using BankingManagement.Application.Customers.GetCustomerById;
 using BankingManagement.Application.Customers.GetCustomerByNumber;
 using BankingManagement.Application.Customers.UpdateCustomer;
+using BankingManagement.API.ExceptionHandling;
 
 var builder = WebApplication.CreateBuilder(args);
+
+// Global exception handling
+builder.Services.AddProblemDetails();
+builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
 
 // Infrastructure services
 builder.Services.AddInfrastructure(builder.Configuration);
@@ -21,6 +26,8 @@ builder.Services.AddScoped<UpdateCustomerService>();
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
+// Handle unhandled exceptions centrally
+app.UseExceptionHandler();
 
 if (app.Environment.IsDevelopment())
 {
@@ -44,3 +51,5 @@ app.UseHttpsRedirection();
 app.MapCustomerEndpoints();
 
 app.Run();
+
+public partial class Program { }
