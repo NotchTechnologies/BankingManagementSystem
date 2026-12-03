@@ -14,6 +14,8 @@ public sealed class CustomWebApplicationFactory
 {
     private readonly Exception _repositoryException;
 
+    public FakeCustomerRepository? Repository { get; private set; }
+
     public CustomWebApplicationFactory(
         Exception? repositoryException = null)
     {
@@ -34,8 +36,10 @@ public sealed class CustomWebApplicationFactory
                 ICustomerNumberGenerator,
                 FakeCustomerNumberGenerator>();
 
-            services.AddSingleton<ICustomerRepository>(
-                new FakeCustomerRepository(_repositoryException));
+            Repository = new FakeCustomerRepository(
+                _repositoryException);
+
+            services.AddSingleton<ICustomerRepository>(Repository);
         });
     }
 }

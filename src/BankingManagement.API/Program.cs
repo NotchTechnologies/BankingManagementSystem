@@ -9,6 +9,9 @@ using BankingManagement.API.ExceptionHandling;
 
 var builder = WebApplication.CreateBuilder(args);
 
+// Built-in Minimal API request validation
+builder.Services.AddValidation();
+
 // Global exception handling
 builder.Services.AddProblemDetails();
 builder.Services.AddExceptionHandler<GlobalExceptionHandler>();
